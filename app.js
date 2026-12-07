@@ -542,6 +542,7 @@ function applyLang() {
   $("#seasonEst").hidden = !!CFG.seasonEndConfirmed;
   $("#calBtn").href = gcal();
   sacRender(); adsInit();
+  if (window.acctRepaint) acctRepaint();
   if (SNAP) { $("#snapNote").hidden = false; $("#snapNote").textContent = t("snapshot").replace("{d}", fmtDate(SNAP.date)); }
   tick();
 }

@@ -26,6 +26,7 @@
       <a href="#map"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span data-i="nav_map">Map</span></a>
       <a href="#wishlist"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span data-i="nav_wish">Wishlist</span><span id="wishN"></span></a>
     </nav>
+    <button class="acctbtn" id="acctBtn" type="button" hidden></button>
     <div class="langdd" id="langDD">
       <button class="lang" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span id="langCur">English</span><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="langmenu" id="langMenu" role="listbox" tabindex="-1" hidden></ul>
@@ -192,6 +193,7 @@
 
 </main>
 
+<div class="modal acct" id="acct" role="dialog" aria-modal="true" aria-labelledby="acctT"><div class="apanel"></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="sheet" id="sheet"></div>
 </div>
@@ -207,5 +209,6 @@
 <script src="free.js"></script>
 <script src="mapdata.js"></script>
 <script src="app.js"></script>
+<script src="account.js"></script>
 </body>
 </html>

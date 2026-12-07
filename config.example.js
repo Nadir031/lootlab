@@ -29,5 +29,8 @@ window.APP_CONFIG = {
   // Google AdSense: paste your publisher id (ca-pub-...) and the ad unit ids. Empty = no ads and no Google script.
   adsense: { client: "", slots: { home: "", footer: "" } },
 
+  // User accounts (Supabase). Only the PUBLIC publishable/anon key goes here, never the secret/service_role key.
+  supabase: { url: "https://wqkgzyrftszedlahgkjz.supabase.co", key: "", google: false },
+
   defaultLang: "en"
 };

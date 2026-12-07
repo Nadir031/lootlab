@@ -370,3 +370,25 @@ footer{background:var(--deep);color:#cbbcf2;font-size:14px;text-align:center}
 .adlbl{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 .adband{padding-top:0;padding-bottom:0}
 @media(max-width:760px){.sac{grid-template-columns:minmax(0,1fr);padding:14px}.sacr{justify-content:space-between}.sacc{font-size:22px}}
+
+/* account */
+.acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #ffffff40;background:#ffffff14;color:#fff;font-weight:700;cursor:pointer}
+.acctbtn:hover{border-color:var(--yel)}.acctbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.acctbtn.on{border-color:var(--yel)}
+.av{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yel);color:var(--deep);font-weight:800;font-family:var(--display)}
+.av.big{width:56px;height:56px;font-size:26px}
+.apanel{position:relative;background:var(--panel);border-radius:22px;max-width:440px;width:100%;padding:26px;display:grid;gap:12px;border-top:6px solid var(--yel)}
+.apanel h3{font-size:28px}.apanel .mute{margin:0;font-size:14.5px}
+.apanel .mx{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--panel2);color:var(--ink);font-size:20px;cursor:pointer}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2);border-radius:12px;padding:4px}
+.atabs button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:700;cursor:pointer}
+.atabs button[aria-selected=true]{background:var(--vio);color:#fff}
+.aform{display:grid;gap:12px}.aform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.aform input{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.aform input:focus{border-color:var(--vio);outline:none}
+.amsg{margin:0;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14px}.amsg.ok{background:#3fa34d22;color:light-dark(#1f6b2a,#8ee39b)}
+.alink{border:0;background:none;color:var(--vio);font-weight:700;cursor:pointer;justify-self:center;font-size:14px}
+:root:not([data-theme=light]) .alink{color:light-dark(var(--vio),var(--yel))}
+.ahead{display:flex;align-items:center;gap:14px}
+.aperks{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+@media(max-width:760px){.acctbtn .al{display:none}.acctbtn{padding:0 10px;min-height:40px}}
