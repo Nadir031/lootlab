@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LootLab Fortnite hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="#6b2fd6" stroke="#ffd23f" stroke-width="2.5"/><path d="M22 8 13 22h6l-2 10 10-15h-6z" fill="#ffd23f"/></svg>
+      <span id="brandName">LootLab</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#home"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="nav_home">Home</span></a>
+      <a href="#shop"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i="nav_shop">Item shop</span></a>
+      <a href="#cosmetics"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span data-i="nav_cos">Cosmetics</span></a>
+      <a href="#free"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"/></svg><span data-i="nav_free">Free cosmetics</span></a>
+      <a href="#stw"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="nav_stw">Save the World</span></a>
+      <a href="#news"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span data-i="nav_news">News</span></a>
+      <a href="#map"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span data-i="nav_map">Map</span></a>
+      <a href="#stats"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="nav_stats">Stats</span></a>
+      <a href="#wishlist"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span data-i="nav_wish">Wishlist</span><span id="wishN"></span></a>
+    </nav>
+    <div class="langdd" id="langDD">
+      <button class="lang" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span id="langCur">English</span><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="langmenu" id="langMenu" role="listbox" tabindex="-1" hidden></ul>
+    </div>
+  </div>
+</header>
+<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+<div class="moresheet" id="moreSheet" hidden><div class="mspanel" id="msPanel"></div></div>
+<div class="note" id="snapNote" hidden></div>
+
+<main>
+  <section id="v-home" data-view="home">
+    <div class="hero band">
+      <div class="wrap">
+        <div class="hero-main">
+          <h1 class="sn"><span id="seasonName">Chapter 8 · Season 1</span><span class="ends" data-i="ends_in">ends in</span></h1>
+          <div class="bigclock" id="clock" role="timer" aria-live="off">
+            <div><b id="cd-d">--</b><span data-i="d">days</span></div><i aria-hidden="true">:</i>
+            <div><b id="cd-h">--</b><span data-i="h">hours</span></div><i aria-hidden="true">:</i>
+            <div><b id="cd-m">--</b><span data-i="m">min</span></div><i aria-hidden="true">:</i>
+            <div><b id="cd-s">--</b><span data-i="s">sec</span></div>
+          </div>
+          <div class="prog">
+            <div class="bar"><div class="fill" id="progFill"></div><div class="dot" id="progDot"></div></div>
+            <div class="progmeta"><span id="dayOf">--</span><span id="endsAt">--</span></div>
+          </div>
+          <div class="est" id="seasonEst" data-i="season_est" hidden>Estimated date</div>
+          <div class="heroact">
+            <a class="btn calbtn" id="calBtn" href="#" target="_blank" rel="noopener"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="add_cal">Add to calendar</span></a>
+            <a class="btn ghost2" href="#shop" data-i="nav_shop">Item shop</a>
+            <div class="chip" style="margin:0"><span data-i="shop_reset">Shop resets in</span> <b id="resetIn">--:--:--</b></div>
+          </div>
+        </div>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" fill="#1d0947"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#ffffff1f" stroke-width="14"/>
+            <circle id="ringArc" cx="100" cy="100" r="88" fill="none" stroke="#ffd23f" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/>
+            <circle id="storm" cx="100" cy="100" r="70" fill="#8c4dff" opacity=".35"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#c9a6ff" stroke-width="1.5" stroke-dasharray="4 5"/>
+          </svg>
+          <div class="lbl"><b id="pct">0%</b><span data-i="elapsed">of the season played</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="band"><div class="wrap">
+      <div class="head"><h2 data-i="shop_today">Today's item shop</h2><a class="more" href="#shop" data-i="see_all">See the full shop</a></div>
+      <div id="homeWish"></div>
+      <div class="grid big" id="homeShop"></div>
+    </div></div>
+    <div class="band" style="padding-top:0"><div class="wrap">
+      <div class="head"><h2 data-i="cos_new">New this update</h2><a class="more" href="#cosmetics" data-i="nav_cos">Cosmetics</a></div>
+      <div class="grid" id="homeNew"></div>
+    </div></div>
+    <div class="band" style="padding-top:0"><div class="wrap">
+      <div class="head"><h2 data-i="news_title">News</h2><a class="more" href="#news" data-i="nav_news">News</a></div>
+      <div class="news" id="homeNews"></div>
+    </div></div>
+  </section>
+
+  <section id="v-shop" data-view="shop" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="shop_today">Today's item shop</h2><div class="chip" style="margin:0"><span data-i="shop_reset">Shop resets in</span> <b class="resetIn">--:--:--</b></div></div>
+    <div class="tools">
+      <input id="shopQ" type="search" data-ph="search" placeholder="Search by name" aria-label="Search">
+      <select id="shopType" aria-label="Type"></select>
+      <select id="shopSort" aria-label="Sort">
+        <option value="section" data-i="sort_section">Fortnite order</option>
+        <option value="hi" data-i="sort_price_hi">Price: high to low</option>
+        <option value="lo" data-i="sort_price_lo">Price: low to high</option>
+      </select>
+    </div>
+    <div class="count" id="shopCount"></div>
+    <p class="count" id="shopNote" data-i="shop_note" hidden></p>
+    <div id="shopList"></div>
+  </div></section>
+
+  <section id="v-cosmetics" data-view="cosmetics" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="cos_title">Cosmetics catalog</h2></div>
+    <div class="cats scroll" id="cats" role="group" aria-label="Category">
+      <button type="button" data-cat="br" data-i="cat_br">Battle Royale</button>
+      <button type="button" data-cat="tracks" data-i="cat_tracks">Jam Tracks</button>
+      <button type="button" data-cat="instruments" data-i="cat_instruments">Instruments</button>
+      <button type="button" data-cat="cars" data-i="cat_cars">Cars</button>
+      <button type="button" data-cat="lego" data-i="cat_lego">LEGO styles</button>
+      <button type="button" data-cat="legokits" data-i="cat_legokits">LEGO kits</button>
+      <button type="button" data-cat="beans" data-i="cat_beans">Fall Guys</button>
+    </div>
+    <div class="tools">
+      <input id="cosQ" type="search" data-ph="search" placeholder="Search by name" aria-label="Search">
+      <select id="cosType" aria-label="Type"></select>
+      <select id="cosRar" aria-label="Rarity"></select>
+      <select id="cosSort" aria-label="Sort">
+        <option value="new" data-i="sort_new">Newest first</option>
+        <option value="name" data-i="sort_name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="count" id="cosCount"></div>
+    <p class="count" id="cosNote" data-i="cat_note" hidden></p>
+    <div class="grid" id="cosList"></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn" id="cosMore" type="button" data-i="load_more" hidden>Show more</button></div>
+  </div></section>
+
+  <section id="v-wishlist" data-view="wishlist" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="nav_wish">Wishlist</h2></div>
+    <p class="count" data-i="wish_help">Tap the star on any item. You'll see here when it's in the shop.</p>
+    <div id="wishHits" style="margin-bottom:16px"></div>
+    <div class="grid" id="wishList"></div>
+  </div></section>
+
+  <section id="v-stw" data-view="stw" hidden>
+    <div class="stwhero">
+      <img id="stwHero" alt="">
+      <div class="stwhero-in wrap">
+        <h2 data-i="stw_title">V-Bucks missions in Save the World</h2>
+        <p data-i="stw_lead2">Today's mission alerts in every zone, with the V-Bucks missions first. The list renews every day at the Fortnite reset.</p>
+        <div class="chip"><span data-i="stw_reset">New missions in</span> <b id="stwIn">--:--:--</b> <span class="mute2" id="stwAt"></span></div>
+      </div>
+    </div>
+    <div class="band"><div class="wrap">
+      <div class="head"><h2 data-i="stw_vb_title" style="font-size:30px">V-Bucks missions today</h2><span class="vbtotal" id="stwTotal"></span></div>
+      <div id="stwVb"></div>
+      <div class="head" style="margin-top:28px"><h2 data-i="stw_all" style="font-size:30px">All mission alerts</h2>
+        <label class="switch"><input type="checkbox" id="stwOnlyVb"> <span data-i="stw_only">V-Bucks only</span></label></div>
+      <div class="zones" id="stwZones"></div>
+      <p class="count" id="stwSrc" style="margin-top:14px"></p>
+      <div class="msg" style="margin-top:18px"><b data-i="stw_founder_t">Founders only</b><br><span data-i="stw_founder">Only players who bought Save the World before June 2020 (Founders) receive V-Bucks from these missions.</span></div>
+    </div></div>
+  </section>
+
+  <section id="v-news" data-view="news" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="news_title">News</h2></div>
+    <div class="news" id="newsList"></div>
+  </div></section>
+
+  <section id="v-map" data-view="map" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="map_title">Island map</h2><span class="maphint" data-i="map_hint">Drag to move, scroll or pinch to zoom.</span></div>
+    <div class="layers" id="mapLayers" role="group"></div>
+    <div class="mapbox">
+      <div class="mapvp" id="mapVp">
+        <div class="mapstage" id="mapStage"><img id="mapImg" alt="" draggable="false"><div class="pins" id="mapPins"></div></div>
+        <div class="mapctl"><button type="button" id="mapIn" aria-label="Zoom in">+</button><button type="button" id="mapOut" aria-label="Zoom out">−</button><button type="button" id="mapReset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div>
+      </div>
+      <aside class="mapside">
+        <div class="mapinfo" id="mapInfo" hidden></div>
+        <ul class="maplist" id="poiList"></ul>
+        <p class="mapsrc" id="mapSrc"></p>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="v-free" data-view="free" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="nav_free">Free cosmetics</h2><span class="fcount" id="freeCount"></span></div>
+    <p class="fintro" data-i="free_intro">Free items you can claim right now, how long each offer lasts and how to get it.</p>
+    <div class="fgrid" id="freeList"></div>
+    <p class="mapsrc" id="freeSrc"></p>
+  </div></section>
+
+  <section id="v-stats" data-view="stats" class="band" hidden><div class="wrap">
+    <div class="head"><h2 data-i="stats_title">Player stats</h2></div>
+    <form class="statform" id="statForm">
+      <label><span data-i="stats_name">Epic display name</span><input id="statName" required autocomplete="off"></label>
+      <label><span data-i="stats_platform">Platform</span>
+        <select id="statPlat">
+          <option value="all" data-i="platform_all">All</option>
+          <option value="keyboardMouse" data-i="platform_kbm">Keyboard & mouse</option>
+          <option value="gamepad" data-i="platform_pad">Controller</option>
+          <option value="touch" data-i="platform_touch">Touch</option>
+        </select></label>
+      <button class="btn" type="submit" data-i="stats_go">Look up</button>
+    </form>
+    <div id="statOut" style="margin-top:20px"></div>
+  </div></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<footer class="band"><div class="wrap" data-i="footer">Fan-made community site.</div></footer>
+
+<script src="config.js"></script>
+<script src="vbuck.js"></script>
+<script src="stwhero.js"></script>
+<script src="herobg.js"></script>
+<script src="i18n.js"></script>
+<script src="free.js"></script>
+<script src="mapdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
