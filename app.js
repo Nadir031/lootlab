@@ -512,6 +512,25 @@ function route() {
   window.scrollTo(0, 0);
 }
 if (window.HERO_BG) { const h = document.querySelector(".hero"); h.style.setProperty("--herobg", `url("${window.HERO_BG}")`); h.classList.add("art"); }
+/* creator code (Support-A-Creator) + optional Google ads */
+const SAC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-8.6C1.1 9.3 2.9 5.5 6.5 5.5c2 0 3.3 1.1 4.1 2.3h2.8c.8-1.2 2.1-2.3 4.1-2.3 3.6 0 5.4 3.8 3.8 6.9C19 16.6 12 21 12 21z"/></svg>';
+function sacRender() {
+  const code = CFG.creatorCode; if (!code) return document.querySelectorAll("[data-sac]").forEach(b => b.hidden = true);
+  const html = `<div class="sacl"><i>${SAC_ICON}</i><div><b>${esc(t("sac_title"))}</b><span>${esc(t("sac_text").replace("{c}", code.toUpperCase()))}</span></div></div>
+    <div class="sacr"><span class="sacc" dir="ltr">${esc(code.toUpperCase())}</span><button type="button" class="btn sacb">${esc(t("sac_copy"))}</button></div><small class="sacd">#EpicPartner · ${esc(t("sac_disc"))}</small>`;
+  document.querySelectorAll("[data-sac]").forEach(b => { b.innerHTML = html; b.querySelector(".sacb").onclick = async e => {
+    try { await navigator.clipboard.writeText(code); } catch { const r = document.createRange(); r.selectNodeContents(b.querySelector(".sacc")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    e.target.textContent = t("sac_copied"); setTimeout(() => e.target.textContent = t("sac_copy"), 1800); }; });
+}
+let adsOn = false;
+function adsInit() {
+  const a = CFG.adsense || {}, slots = document.querySelectorAll("[data-ad]");
+  if (!a.client || SNAP) { slots.forEach(s => s.closest(".adband") ? s.closest(".adband").hidden = true : s.hidden = true); return; }
+  if (!adsOn) { const sc = document.createElement("script"); sc.async = true; sc.crossOrigin = "anonymous"; sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client); document.head.append(sc); adsOn = true; }
+  slots.forEach(s => { const id = a.slots?.[s.dataset.ad]; if (!id) { s.hidden = true; return; } if (s.dataset.done) return; s.dataset.done = 1;
+    s.innerHTML = `<span class="adlbl">${esc(t("ad_label"))}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.client)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    (window.adsbygoogle = window.adsbygoogle || []).push({}); });
+}
 function applyLang() {
   const root = document.documentElement;
   root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
@@ -522,6 +541,7 @@ function applyLang() {
   $("#seasonName").textContent = CFG.seasonName[lang] || CFG.seasonName.en;
   $("#seasonEst").hidden = !!CFG.seasonEndConfirmed;
   $("#calBtn").href = gcal();
+  sacRender(); adsInit();
   if (SNAP) { $("#snapNote").hidden = false; $("#snapNote").textContent = t("snapshot").replace("{d}", fmtDate(SNAP.date)); }
   tick();
 }

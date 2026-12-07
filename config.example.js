@@ -23,5 +23,11 @@ window.APP_CONFIG = {
   seasonEnd: "2027-03-03T21:00:00Z",
   seasonEndConfirmed: false,
 
+  // Support-A-Creator code shown on the home page and the shop (Epic asks for the #EpicPartner disclosure, shown with it)
+  creatorCode: "n4d",
+
+  // Google AdSense: paste your publisher id (ca-pub-...) and the ad unit ids. Empty = no ads and no Google script.
+  adsense: { client: "", slots: { home: "", footer: "" } },
+
   defaultLang: "en"
 };
