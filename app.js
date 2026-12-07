@@ -1,6 +1,6 @@
 {
 const CFG = Object.assign({
-  appName: { en: "LootLab", ar: "لوت لاب" }, apiBase: "https://fortnite-api.com", statsProxy: "/api/stats", apiKey: "",
+  appName: { en: "ZPoint", ar: "زد بوينت" }, apiBase: "https://fortnite-api.com", statsProxy: "/api/stats", apiKey: "",
   seasonName: { en: "Chapter 8 · Season 1", ar: "الفصل 8 · الموسم 1" },
   seasonStart: "2026-12-06T07:00:00Z", seasonEnd: "2027-03-06T07:00:00Z", seasonEndConfirmed: false, defaultLang: "en"
 }, window.APP_CONFIG || {});

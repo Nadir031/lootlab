@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path");
 const { parseStw } = require("../stw-parse.js");
 const ROOT = path.join(__dirname, ".."), OUT = path.join(ROOT, "_site");
-const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp"];
+const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg"];
 
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -25,7 +25,7 @@ const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stw
   let stw = null;
   for (let i = 0; i < 4 && !stw; i++) {
     try {
-      const r = await fetch("https://freethevbucks.com/timed-missions/", { headers: { "User-Agent": "LootLab community site (daily build)" } });
+      const r = await fetch("https://freethevbucks.com/timed-missions/", { headers: { "User-Agent": "ZPoint community site (daily build)" } });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const d = parseStw(await r.text());
       if (!d.zones.length) throw new Error("no zones parsed");

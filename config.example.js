@@ -2,7 +2,7 @@
 // Ne mettez jamais une vraie clé API dans le code source : utilisez config.js (local) ou
 // la variable d'environnement FORTNITE_API_KEY lue par server.js.
 window.APP_CONFIG = {
-  appName: { en: "LootLab", ar: "لوت لاب" },
+  appName: { en: "ZPoint", ar: "زد بوينت" },
 
   // Public Fortnite data API (no key needed for shop, cosmetics, news, map).
   apiBase: "https://fortnite-api.com",

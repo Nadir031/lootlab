@@ -1,4 +1,4 @@
-# Publishes LootLab on GitHub Pages and refreshes the Save the World missions every day.
+# Publishes ZPoint on GitHub Pages and refreshes the Save the World missions every day.
 # The shop loads live in the browser, so it is always today's shop.
 name: Daily update
 on:

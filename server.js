@@ -6,13 +6,13 @@ const { parseStw } = require("./stw-parse.js");
 try { for (const l of fs.readFileSync(path.join(__dirname, ".env"), "utf8").split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
 const KEY = process.env.FORTNITE_API_KEY || "", PORT = +process.env.PORT || 8080, ROOT = __dirname;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp" };
-const PUBLIC = new Set(["index.html", "app.js", "i18n.js", "config.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp"]);
+const PUBLIC = new Set(["index.html", "app.js", "i18n.js", "config.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg"]);
 // Save the World missions: read once per daily reset (00:00 UTC = 01:00 in France in winter), then served from memory
 let stw = null, stwUntil = 0;
 const nextReset = () => { const d = new Date(); d.setUTCHours(24, 2, 0, 0); return d.getTime(); }; // 2 min after reset
 async function getStw() {
   if (stw && Date.now() < stwUntil) return stw;
-  const r = await fetch("https://freethevbucks.com/timed-missions/", { headers: { "User-Agent": "LootLab community site (daily cache)" } });
+  const r = await fetch("https://freethevbucks.com/timed-missions/", { headers: { "User-Agent": "ZPoint community site (daily cache)" } });
   if (!r.ok) throw new Error("upstream " + r.status);
   stw = parseStw(await r.text());
   const exp = Date.parse(stw.expires || "");
@@ -41,4 +41,4 @@ http.createServer(async (req, res) => {
     if (err) { res.writeHead(404); return res.end("Not found"); }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }); res.end(buf);
   });
-}).listen(PORT, () => console.log(`LootLab on http://localhost:${PORT}  (stats ${KEY ? "enabled" : "disabled: set FORTNITE_API_KEY"})`));
+}).listen(PORT, () => console.log(`ZPoint on http://localhost:${PORT}  (stats ${KEY ? "enabled" : "disabled: set FORTNITE_API_KEY"})`));

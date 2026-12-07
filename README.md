@@ -1,4 +1,4 @@
-# LootLab : hub communautaire Fortnite (EN / AR)
+# ZPoint : hub communautaire Fortnite (EN / AR)
 
 Site communautaire bilingue anglais / arabe (l'arabe passe automatiquement de droite à gauche).
 Identité visuelle violet et jaune, inspirée de la *structure* des sites de données Fortnite, sans en reprendre logo ni mise en page.
