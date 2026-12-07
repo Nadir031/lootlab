@@ -129,17 +129,28 @@ const byId = {};
 /* ---------- wishlist (kept in this browser only) ---------- */
 let wish = {}; try { wish = JSON.parse(store.get("wish") || "{}") || {}; } catch { wish = {}; }
 const isWished = id => !!wish[id];
-function toggleWish(it) {
+function toggleWish(it, fallback) {
   if (wish[it.id]) delete wish[it.id];
-  else wish[it.id] = { id: it.id, name: it.name, type: it.type, typeV: it.typeV, rar: it.rar, rarName: it.rarName, img: it.img, set: it.set || "", intro: it.intro || "", added: it.added || "", desc: it.desc || "" };
+  else {
+    // keep a picture reference that survives a reload: a URL or "@ref", never a big inline picture (browser storage is small)
+    let pic = img(it.img) ? it.img : fallback || "";
+    if (String(pic).startsWith("data:")) pic = "";
+    wish[it.id] = { id: it.id, name: it.name, type: it.type, typeV: it.typeV, rar: it.rar, rarName: it.rarName, img: pic, tf: it.tf || "", set: it.set || "", intro: it.intro || "", added: it.added || "", desc: it.desc || "" };
+  }
   store.set("wish", JSON.stringify(wish)); wishCount();
 }
 const wishCount = () => { const n = Object.keys(wish).length; $("#wishN").textContent = n ? ` (${num(n)})` : ""; const d = document.getElementById("wishDot"); if (d) d.hidden = !n; };
 // component id -> today's shop offer
 const inShop = list => { const m = new Map(); list.forEach(o => o.items.forEach(i => { if (!m.has(i.id)) m.set(i.id, o); })); return m; };
 async function wishlist() {
-  const out = $("#wishList"), items = Object.values(wish);
+  const out = $("#wishList"), items = Object.values(wish).map(x => ({ ...x })); // copies: pictures loaded here are not saved
   let offers = new Map(); try { offers = inShop(await load("shop")); } catch {}
+  // pictures: today's shop picture, else the catalog picture (preview loads those on demand)
+  items.forEach(x => { if (!img(x.img) && offers.has(x.id)) x.img = offers.get(x.id).img; });
+  if (SNAP && SNAP.catalog && items.some(x => !img(x.img) && !x.tf)) {
+    try { const cat = new Map((await loadCat("br")).map(c => [c.id, c])); items.forEach(x => { const c = cat.get(x.id); if (c && !img(x.img)) { x.tf = x.tf || c.tf; if (img(c.img)) x.img = c.img; } }); } catch {}
+  }
+  if (SNAP && SNAP.thumbs) await thumbs(items.filter(x => x.tf));
   items.forEach(x => byId["wish" + x.id] = x);
   const hits = items.filter(x => offers.has(x.id));
   $("#wishHits").innerHTML = hits.length ? `<div class="msg">${esc(t("wish_hits").replace("{n}", num(hits.length)))}</div>` : "";
@@ -148,12 +159,51 @@ async function wishlist() {
 }
 
 /* ---------- views ---------- */
+const GI = {
+  shop: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  free: '<path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"/>',
+  stw: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  map: '<path d="M4 17l2-9 4 4 2-6 2 6 4-4 2 9z"/>',
+  wish: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+};
+const glCard = (k, href, big, label, sub) => `<a class="glc g-${k}" href="${href}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg></i><b>${big}</b><span class="gll">${esc(label)}</span><span class="gls">${sub}</span></a>`;
+function freeActive() { const now = Date.now(); return (window.FREE_ITEMS || []).filter(f => { const e = freeEnd(f); return !e || Date.parse(e) > now; }).sort((a, b) => (Date.parse(freeEnd(a)) || 9e15) - (Date.parse(freeEnd(b)) || 9e15)); }
+async function glance(list) {
+  const fr = freeActive(), soon = fr.find(f => freeEnd(f));
+  const bosses = (window.MAP_INTEL?.intel || []).filter(m => m.kind === "boss").length, npcs = (window.MAP_INTEL?.intel || []).filter(m => m.kind === "npc").length;
+  const newN = list ? list.filter(x => x.isNew).length : 0;
+  const wishN = list ? (m => Object.keys(wish).filter(id => m.has(id)).length)(inShop(list)) : 0;
+  let vb = "–"; try { const d = await loadStw(); vb = num(d.zones.reduce((a, z) => a + z.missions.reduce((b, m) => b + (m.vbucks || 0), 0), 0)); } catch {}
+  $("#glance").innerHTML = [
+    glCard("shop", "#shop", list ? num(newN) : "–", t("gl_new"), `${esc(t("shop_reset"))} <b class="resetIn"></b>`),
+    glCard("free", "#free", num(fr.length), t("gl_free"), soon ? `${esc(t("free_ends_in"))} <b class="gfree" data-end="${esc(freeEnd(soon))}">${esc(leftTxt(Date.parse(freeEnd(soon)) - Date.now()))}</b>` : esc(t("free_noend"))),
+    glCard("stw", "#stw", `${COIN}${vb}`, t("gl_stw"), esc(t("gl_stw_sub"))),
+    wishN ? glCard("wish", "#wishlist", num(wishN), t("gl_wish"), esc(t("gl_wish_sub"))) : glCard("map", "#map", num(bosses), t("gl_boss"), esc(t("gl_boss_sub").replace("{n}", num(npcs))))
+  ].join("");
+  tick();
+}
+const spotCard = it => `<button class="tile spotf" type="button" data-k="shop" data-id="${esc(it.id)}" style="--rc:var(--r-${esc(it.rar)})">
+  <div class="art">${img(it.img) ? `<img alt="" src="${esc(img(it.img))}" onerror="this.remove()">` : ph(it)}</div>
+  <div class="spotm"><span class="tag">${esc(it.isNew ? t("new_tag") : it.section)}</span><span class="nm">${esc(it.name)}</span><span class="ty">${esc(it.type)}</span>${price(it)}<span class="lv">${esc(t("leaves"))} ${esc(fmtDate(it.out))}</span></div></button>`;
+function homeFree() {
+  const fr = freeActive().slice(0, 6), now = Date.now();
+  $("#homeFree").innerHTML = fr.map(f => { const e = freeEnd(f), it = (f.items || [])[0];
+    return `<a class="fmini" href="#free"><div class="fmi" style="--rc:var(--r-${esc(it?.rar || "epic")})">${it?.img ? `<img alt="" src="${esc(it.img)}" loading="lazy">` : `<svg viewBox="0 0 24 24" aria-hidden="true">${GI.free}</svg>`}</div><div class="fmt"><b>${esc(L(f.title))}</b>${e ? `<span class="fchip${Date.parse(e) - now < 864e5 ? " soon" : ""}" data-end="${esc(e)}">${esc(t("free_ends_in"))} <b>${esc(leftTxt(Date.parse(e) - now))}</b></span>` : `<span class="fchip none">${esc(t("free_noend"))}</span>`}</div></a>`; }).join("");
+  $(".freeband").hidden = !fr.length;
+}
 async function home() {
   const s = $("#homeShop"), n = $("#homeNew"), w = $("#homeNews");
-  s.innerHTML = skel(6); n.innerHTML = skel(6);
+  s.innerHTML = `<div class="grid big">${skel(6)}</div>`; n.innerHTML = skel(6);
+  glance(null); homeFree();
   load("shop").then(list => { list.forEach(x => byId["shop" + x.id] = x);
-    const m = inShop(list), n = Object.keys(wish).filter(id => m.has(id)).length;
-    $("#homeWish").innerHTML = n ? `<a class="msg wishhit" href="#wishlist">${STAR}<span>${esc(t("wish_hits").replace("{n}", num(n)))}</span></a>` : ""; s.innerHTML = fnOrder(list).slice(0, 12).map(x => tile(x, "shop")).join(""); }).catch(() => errBox(s, home));
+    const m = inShop(list), wn = Object.keys(wish).filter(id => m.has(id)).length;
+    $("#homeWish").innerHTML = wn ? `<a class="msg wishhit" href="#wishlist">${STAR}<span>${esc(t("wish_hits").replace("{n}", num(wn)))}</span></a>` : "";
+    const ord = fnOrder(list), fresh = ord.filter(x => x.isNew);
+    const feat = [...(fresh.length ? fresh : ord)].sort((a, b) => b.price - a.price)[0];
+    const rest = ord.filter(x => x !== feat).slice(0, 8);
+    s.innerHTML = `${feat ? spotCard(feat) : ""}<div class="grid spotg">${rest.map(x => tile(x, "shop")).join("")}</div>`;
+    glance(list);
+  }).catch(() => errBox(s, home));
   load("newc").then(list => { list.forEach(x => byId["cos" + x.id] = x); n.innerHTML = list.slice(0, 12).map(x => tile(x, "cos")).join(""); }).catch(() => errBox(n, home));
   load("news").then(list => w.innerHTML = list.slice(0, 3).map(newsCard).join("")).catch(() => w.innerHTML = "");
 }
@@ -332,24 +382,6 @@ function free() {
 $("#freeList").onclick = e => { const b = e.target.closest("[data-free]"); if (!b) return; const k = b.dataset.free; if (freeDone[k]) delete freeDone[k]; else freeDone[k] = Date.now(); store.set("freeDone", JSON.stringify(freeDone)); free(); };
 setInterval(() => { if (!$("#v-free").hidden) freeTick(); }, 30e3);
 
-function stats() { if (SNAP) $("#statOut").innerHTML = `<div class="msg">${esc(t("stats_preview"))}</div>`; }
-async function lookup(e) {
-  e.preventDefault();
-  const out = $("#statOut");
-  if (SNAP) return stats();
-  const name = $("#statName").value.trim(), plat = $("#statPlat").value;
-  out.innerHTML = `<div class="state">${esc(t("loading"))}</div>`;
-  const qs = `name=${encodeURIComponent(name)}&accountType=epic&image=none`;
-  let r = null;
-  try { r = await fetch(`${CFG.statsProxy}?${qs}`); if (!r.ok && r.status === 404 && !(r.headers.get("content-type") || "").includes("json")) r = null; } catch { r = null; }
-  if (!r && CFG.apiKey) r = await fetch(`${CFG.apiBase}/v2/stats/br/v2?${qs}`, { headers: { Authorization: CFG.apiKey } }).catch(() => null);
-  if (!r) return out.innerHTML = `<div class="msg">${esc(t("stats_need_key"))}</div>`;
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.data) return out.innerHTML = `<div class="msg">${esc(j.error || t("error"))}</div>`;
-  const o = (plat === "all" ? j.data.stats?.all?.overall : j.data.stats?.[plat]?.overall) || {};
-  const k = [["wins", o.wins], ["kd", o.kd], ["matches", o.matches], ["winrate", o.winRate != null ? o.winRate + "%" : null], ["kills", o.kills], ["level", j.data.battlePass?.level]];
-  out.innerHTML = `<h3 style="font-size:28px">${esc(j.data.account?.name || name)}</h3><div class="kpis">${k.map(([l, v]) => `<div><b>${esc(v ?? "–")}</b>${esc(t(l))}</div>`).join("")}</div>`;
-}
 
 /* ---------- Save the World missions ---------- */
 let stwData = null, stwAt = 0;
@@ -401,7 +433,7 @@ function openItem(kind, id) {
     ${kind === "shop" && it.items.length > 1 ? `<div class="mute" style="font-size:14px">${it.items.map(i => esc(i.name + " · " + i.type)).join("<br>")}</div>` : ""}
     <dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
     <div class="row">${wishBtn()}<button class="btn ghost" type="button" id="mClose">${esc(t("close"))}</button></div></div>`;
-  const bindWish = () => $("#mWish").onclick = () => { toggleWish(c); $("#mWish").outerHTML = wishBtn(); bindWish(); refreshTiles(); };
+  const bindWish = () => $("#mWish").onclick = () => { toggleWish(c, kind === "shop" ? it.img : ""); $("#mWish").outerHTML = wishBtn(); bindWish(); refreshTiles(); };
   bindWish();
   $("#modal").classList.add("open");
   $("#mClose").focus();
@@ -443,6 +475,7 @@ function tick() {
   const nx = new Date(); nx.setUTCHours(24, 0, 0, 0);
   const r = nx - now, txt = `${pad(Math.floor(r / 36e5))}:${pad(Math.floor(r / 6e4) % 60)}:${pad(Math.floor(r / 1e3) % 60)}`;
   document.querySelectorAll("#resetIn,.resetIn").forEach(el => el.textContent = txt);
+  if (!$("#v-home").hidden) document.querySelectorAll("#homeFree .fchip[data-end] b, .gfree").forEach(el => { const e = (el.dataset.end || el.parentElement.dataset.end); const ms = Date.parse(e) - Date.now(); el.textContent = ms > 0 ? leftTxt(ms) : t("free_over"); });
   // Save the World renews at the same moment: 00:00 UTC, i.e. 01:00 in France in winter (02:00 in summer)
   if ($("#stwIn")) {
     $("#stwIn").textContent = txt;
@@ -453,7 +486,7 @@ function tick() {
 }
 
 /* ---------- routing + language ---------- */
-const VIEWS = { home, shop, cosmetics: () => cosmetics(true), free, stw: () => stwView(), news, map, stats, wishlist };
+const VIEWS = { home, shop, cosmetics: () => cosmetics(true), free, stw: () => stwView(), news, map, wishlist };
 /* phone tab bar: four main sections + "More" sheet, built from the top nav so icons and labels stay in one place */
 const TAB_MAIN = ["home", "shop", "cosmetics", "stw"], TAB_SHORT = { cosmetics: "tab_cos", stw: "tab_stw" };
 {
@@ -529,7 +562,6 @@ $("#cosQ").oninput = later(() => cosmetics(true)); $("#cosType").onchange = $("#
 document.querySelectorAll("#cats button").forEach(b => b.onclick = () => { cat = b.dataset.cat; $("#cosType").value = ""; $("#cosRar").value = ""; cosmetics(true); });
 $("#cosMore").onclick = () => { cosShown += 60; cosmetics(false); };
 $("#stwOnlyVb").onchange = () => stwView();
-$("#statForm").onsubmit = lookup;
 
 applyLang(); route(); setInterval(tick, 1000);
 }

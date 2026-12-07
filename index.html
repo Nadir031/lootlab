@@ -24,7 +24,6 @@
       <a href="#stw"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="nav_stw">Save the World</span></a>
       <a href="#news"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span data-i="nav_news">News</span></a>
       <a href="#map"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span data-i="nav_map">Map</span></a>
-      <a href="#stats"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="nav_stats">Stats</span></a>
       <a href="#wishlist"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span data-i="nav_wish">Wishlist</span><span id="wishN"></span></a>
     </nav>
     <div class="langdd" id="langDD">
@@ -72,17 +71,22 @@
         </div>
       </div>
     </div>
+    <div class="band glance"><div class="wrap"><div class="glgrid" id="glance"></div></div></div>
     <div class="band"><div class="wrap">
-      <div class="head"><h2 data-i="shop_today">Today's item shop</h2><a class="more" href="#shop" data-i="see_all">See the full shop</a></div>
+      <div class="head"><h2 class="hl"><span data-i="shop_today">Today's item shop</span></h2><a class="more" href="#shop" data-i="see_all">See the full shop</a></div>
       <div id="homeWish"></div>
-      <div class="grid big" id="homeShop"></div>
+      <div class="spot" id="homeShop"></div>
+    </div></div>
+    <div class="band freeband" style="padding-top:0"><div class="wrap">
+      <div class="head"><h2 class="hl"><span data-i="free_soon">Free items ending soon</span></h2><a class="more" href="#free" data-i="free_all">All free cosmetics</a></div>
+      <div class="fstrip" id="homeFree"></div>
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
-      <div class="head"><h2 data-i="cos_new">New this update</h2><a class="more" href="#cosmetics" data-i="nav_cos">Cosmetics</a></div>
+      <div class="head"><h2 class="hl"><span data-i="cos_new">New this update</span></h2><a class="more" href="#cosmetics" data-i="nav_cos">Cosmetics</a></div>
       <div class="grid" id="homeNew"></div>
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
-      <div class="head"><h2 data-i="news_title">News</h2><a class="more" href="#news" data-i="nav_news">News</a></div>
+      <div class="head"><h2 class="hl"><span data-i="news_title">News</span></h2><a class="more" href="#news" data-i="nav_news">News</a></div>
       <div class="news" id="homeNews"></div>
     </div></div>
   </section>
@@ -184,21 +188,6 @@
     <p class="mapsrc" id="freeSrc"></p>
   </div></section>
 
-  <section id="v-stats" data-view="stats" class="band" hidden><div class="wrap">
-    <div class="head"><h2 data-i="stats_title">Player stats</h2></div>
-    <form class="statform" id="statForm">
-      <label><span data-i="stats_name">Epic display name</span><input id="statName" required autocomplete="off"></label>
-      <label><span data-i="stats_platform">Platform</span>
-        <select id="statPlat">
-          <option value="all" data-i="platform_all">All</option>
-          <option value="keyboardMouse" data-i="platform_kbm">Keyboard & mouse</option>
-          <option value="gamepad" data-i="platform_pad">Controller</option>
-          <option value="touch" data-i="platform_touch">Touch</option>
-        </select></label>
-      <button class="btn" type="submit" data-i="stats_go">Look up</button>
-    </form>
-    <div id="statOut" style="margin-top:20px"></div>
-  </div></section>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">

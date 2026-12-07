@@ -313,3 +313,43 @@ footer{background:var(--deep);color:#cbbcf2;font-size:14px;text-align:center}
   .lang .gl{display:none}.langmenu{min-width:180px}
 }
 @media(max-width:760px){.mapvp:not(.zoomed) .pin:not(.k-named) span{display:none}.mapvp:not(.zoomed) .pin span{font-size:9px}}
+
+/* home: at-a-glance cards, shop spotlight, free strip */
+.glance{padding-top:0;margin-top:-34px;position:relative;z-index:2}
+.glgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.glc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:18px 18px 16px;border-radius:20px;text-decoration:none;color:#fff;background:var(--gc);box-shadow:0 10px 24px -12px var(--gc),inset 0 -4px 0 #0003;transition:transform .15s}
+.glc:hover{transform:translateY(-3px)}
+.glc::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#ffffff1f}
+.glc i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#ffffff2e;margin-bottom:8px}
+.glc i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glc>b{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.glc>b .coin{width:28px;height:28px}
+.glc .gll{font-weight:700;font-size:15px;line-height:1.25}
+.glc .gls{font-size:13px;opacity:.9;margin-top:4px}.glc .gls b{color:var(--yel);font-variant-numeric:tabular-nums}
+.g-shop{--gc:#6b2fd6}.g-free{--gc:#e0409a}.g-stw{--gc:#1f7fd1}.g-map{--gc:#d8343a}.g-wish{--gc:#e88a2e}
+.g-wish .gls b,.g-free .gls b{color:#fff}
+.hl{display:inline-flex;align-items:center;gap:10px}
+.hl::before{content:"";width:8px;height:1em;border-radius:4px;background:var(--yel);box-shadow:0 0 0 3px #ffd23f40}
+.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch}
+.spotg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.spotf{height:100%}
+.spotf .art{aspect-ratio:auto;flex:1;min-height:320px;background-image:radial-gradient(circle at 50% 30%,#ffffff70,transparent 70%)}
+.spotf .art img{object-fit:contain;max-height:460px}
+.spotf .spotm{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:60px 18px 16px;background:linear-gradient(0deg,#1d0947f2 30%,transparent);color:#fff}
+.spotf .tag{position:static;align-self:flex-start;margin-bottom:6px}
+.spotf .nm{font-family:var(--display);font-size:clamp(26px,3vw,36px);line-height:1.05}
+.spotf .ty{color:#d9ccff;font-size:14px}.spotf .price{font-size:20px;font-weight:800;margin-top:6px}.spotf .price .coin{width:24px;height:24px}
+.spotf .lv{font-size:13px;color:#d9ccff}
+.fstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.fmini{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--panel);border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.fmini:hover{border-color:var(--vio)}
+.fmi{flex:none;width:72px;height:72px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 70%,#fff 10%),color-mix(in srgb,var(--rc) 55%,#000))}
+.fmi img{width:100%;height:100%;object-fit:cover}.fmi svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2}
+.fmt{display:flex;flex-direction:column;gap:6px;min-width:0}.fmt>b{font-family:var(--display);font-size:18px;line-height:1.1;text-transform:uppercase}
+.fmt .fchip{align-self:flex-start}
+@media(max-width:980px){.glgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spot{grid-template-columns:minmax(0,1fr)}.spotg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+  .glance{margin-top:-20px}.glgrid{gap:10px}.glc{padding:14px}.glc i{width:34px;height:34px;margin-bottom:4px}.glc .gll{font-size:13.5px}.glc .gls{font-size:12px}
+  .spotf .art{min-height:280px}.spotg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fstrip{grid-auto-columns:82%}
+}
