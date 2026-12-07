@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path");
 const { parseStw } = require("../stw-parse.js");
 const ROOT = path.join(__dirname, ".."), OUT = path.join(ROOT, "_site");
-const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "account.js"];
+const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp"];
 
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
