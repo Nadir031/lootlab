@@ -30,7 +30,7 @@ window.APP_CONFIG = {
   adsense: { client: "", slots: { home: "", footer: "" } },
 
   // User accounts (Supabase). Only the PUBLIC publishable/anon key goes here, never the secret/service_role key.
-  supabase: { url: "https://wqkgzyrftszedlahgkjz.supabase.co", key: "", google: false },
+  supabase: { url: "https://wqkgzyrftszedlahgkjz.supabase.co", key: "sb_publishable_cvVTnL9CA87PvLS7a11VWQ_r-z2pIrm", google: false },
 
   defaultLang: "en"
 };
