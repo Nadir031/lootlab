@@ -12,6 +12,10 @@ const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stw
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
   for (const f of FILES) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+  // cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so tag each script and stylesheet with this build
+  const ver = (process.env.GITHUB_SHA || String(Date.now())).slice(0, 8);
+  const page = path.join(OUT, "index.html");
+  fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, `$1$2?v=${ver}"`));
   // config: start from the example (config.js is git-ignored), point STW at the saved file, no stats key
   let cfg = fs.readFileSync(path.join(ROOT, "config.example.js"), "utf8")
     .replace(/stwUrl:\s*"[^"]*"/, 'stwUrl: "data/stw.json"')
