@@ -543,6 +543,7 @@ function applyLang() {
   $("#calBtn").href = gcal();
   sacRender(); adsInit();
   if (window.acctRepaint) acctRepaint();
+  if (window.installRepaint) installRepaint();
   if (SNAP) { $("#snapNote").hidden = false; $("#snapNote").textContent = t("snapshot").replace("{d}", fmtDate(SNAP.date)); }
   tick();
 }
@@ -699,5 +700,25 @@ applyLang(); route(); setInterval(tick, 1000);
   }).catch(() => { btn.hidden = true; });
   paintBtn();
   window.acctRepaint = () => { paintBtn(); if (dlg.classList.contains("open")) paint(); };
+})();
+
+/* installable app (PWA): offline start + install button */
+(function () {
+  if (SNAP || !("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  const b = $("#installBtn"), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  const paint = () => { b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="al">${esc(t("install"))}</span>`; b.setAttribute("aria-label", t("install")); };
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; b.hidden = false; paint(); });
+  window.addEventListener("appinstalled", () => { b.hidden = true; deferred = null; });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) { b.hidden = false; paint(); }
+  b.onclick = async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; b.hidden = true; return; }
+    const m = $("#iosTip"); $("#iosPanel").innerHTML = `<button type="button" class="mx" data-x aria-label="${esc(t("close"))}">×</button><img src="logo.svg" alt="" width="64" height="64" style="border-radius:16px"><h3>${esc(t("install_t"))}</h3><ol class="aperks"><li>${esc(t("install_ios1"))}</li><li>${esc(t("install_ios2"))}</li><li>${esc(t("install_ios3"))}</li></ol>`;
+    m.classList.add("open"); m.onclick = e => { if (e.target === m || e.target.closest("[data-x]")) m.classList.remove("open"); };
+  };
+  window.installRepaint = () => { if (!b.hidden) paint(); };
 })();
 }

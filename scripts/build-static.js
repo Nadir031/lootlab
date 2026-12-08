@@ -6,11 +6,12 @@
 const fs = require("fs"), path = require("path");
 const { parseStw } = require("../stw-parse.js");
 const ROOT = path.join(__dirname, ".."), OUT = path.join(ROOT, "_site");
-const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg"];
+const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg", "manifest.webmanifest", "sw.js", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
+  fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
   for (const f of FILES) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
   // cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so tag each script and stylesheet with this build
   const ver = (process.env.GITHUB_SHA || String(Date.now())).slice(0, 8);
@@ -34,6 +35,7 @@ const FILES = ["index.html", "app.js", "i18n.js", "styles.css", "vbuck.js", "stw
   }
   if (!stw) { console.error("Could not fetch STW missions"); process.exit(1); }
   fs.writeFileSync(path.join(OUT, "data", "stw.json"), JSON.stringify(stw));
+  fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(OUT, "sw.js"), "utf8").replace('"zpoint-v1"', `"zpoint-${ver}"`));
   fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
   console.log("Built _site with", stw.zones.reduce((a, z) => a + z.missions.length, 0), "STW missions, expires", stw.expires);
 })();

@@ -392,3 +392,7 @@ footer{background:var(--deep);color:#cbbcf2;font-size:14px;text-align:center}
 .ahead{display:flex;align-items:center;gap:14px}
 .aperks{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
 @media(max-width:760px){.acctbtn .al{display:none}.acctbtn{padding:0 10px;min-height:40px}}
+.installbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--yel);color:var(--deep);font-weight:800;cursor:pointer}
+.installbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#iosPanel{justify-items:center;text-align:center}#iosPanel .aperks{text-align:start}
+@media(max-width:760px){.installbtn .al{display:none}.installbtn{padding:0 10px;min-height:40px}}

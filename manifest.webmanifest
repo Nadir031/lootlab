@@ -1,0 +1,23 @@
+{
+  "name": "ZPoint · Fortnite hub",
+  "short_name": "ZPoint",
+  "description": "Daily item shop, free cosmetics, Save the World missions and an interactive map, in English and Arabic.",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d0947",
+  "theme_color": "#1d0947",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Item shop", "url": "./#shop", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Free cosmetics", "url": "./#free", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Save the World", "url": "./#stw", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

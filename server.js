@@ -5,8 +5,8 @@ const http = require("http"), fs = require("fs"), path = require("path");
 const { parseStw } = require("./stw-parse.js");
 try { for (const l of fs.readFileSync(path.join(__dirname, ".env"), "utf8").split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
 const KEY = process.env.FORTNITE_API_KEY || "", PORT = +process.env.PORT || 8080, ROOT = __dirname;
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp" };
-const PUBLIC = new Set(["index.html", "app.js", "i18n.js", "config.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg"]);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp", ".webmanifest": "application/manifest+json" };
+const PUBLIC = new Set(["index.html", "app.js", "i18n.js", "config.js", "styles.css", "vbuck.js", "stwhero.js", "herobg.js", "free.js", "mapdata.js", "map-hd.webp", "logo.svg", "manifest.webmanifest", "sw.js", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"]);
 // Save the World missions: read once per daily reset (00:00 UTC = 01:00 in France in winter), then served from memory
 let stw = null, stwUntil = 0;
 const nextReset = () => { const d = new Date(); d.setUTCHours(24, 2, 0, 0); return d.getTime(); }; // 2 min after reset
